@@ -3,23 +3,7 @@ import random
 
 def main():
     level = get_level()
-    marks = 0
-    for _ in range(10):
-        x_value, y_value = generate_integer(level)
-        correct_answer = int(x_value) + int(y_value)
-        for attempt in range(3):
-            try:    
-                answer = int(input(f"{int(x_value)} + {int(y_value)} = "))
-                if answer == correct_answer:
-                    marks += 1
-                    break
-                else:
-                    print("EEE")
-            except ValueError:
-                print("EEE")
-                pass
-        else:        
-            print(f"{int(x_value)} + {int(y_value)} = {int(x_value) + int(y_value)}")        
+    marks = add(level)
     print(f"Score: {marks}")
 
 
@@ -44,6 +28,20 @@ def generate_integer(level):
         x = random.randint(100,999)
         y = random.randint(100,999)
         return x, y
+
+def add(l: int) -> int:
+    """Sum up random numbers"""
+    marks = 0
+    for _ in range(10):
+        try:
+            x_value, y_value = generate_integer(l)
+            correct_answer = x_value + y_value
+            answer = int(input(f"{int(x_value)} + {int(y_value)} = "))
+            if correct_answer == answer:
+                marks += 1 
+        except ValueError:
+            print("EEE")
+    return marks
 
 
 if __name__ == "__main__":
